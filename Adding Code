@@ -1,0 +1,35 @@
+/*Objective: Write a C program to read an array of integers and swap its adjacent elements.
+
+Description: You are given an array containing N integers. Your task is to swap every pair of adjacent elements in the array.
+
+That means the 1st element swaps with the 2nd, the 3rd swaps with the 4th, the 5th swaps with the 6th, and so on.
+
+If the array has an odd number of elements, leave the last element as it is.*/
+
+
+
+import java.io.*;
+import java.util.*;
+import java.text.*;
+import java.math.*;
+import java.util.regex.*;
+
+public class Solution {
+    public static void main(String args[] ) throws Exception {
+        /* Enter your code here. Read input from STDIN. Print output to STDOUT */
+        Scanner input = new Scanner(System.in);
+        int n = input.nextInt();
+        int arr[] = new int[n];
+        for(int i = 0;i<n;i++){
+            arr[i] = input.nextInt();
+        }
+        for(int i =0;i<n-1;i+=2){
+            int temp = arr[i];
+            arr[i]= arr[i+1];
+            arr[i+1]=temp;
+        }
+        for(int i = 0;i<n;i++){
+            System.out.print(arr[i]+" ");
+        }
+    }
+}
